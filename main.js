@@ -144,8 +144,10 @@ async function sendToChatGPT(prompt, apiKey) {
     body: JSON.stringify({
       model: 'gpt-6-luna',
       messages: [{ role: 'user', content: prompt }],
+      // gpt-6-luna accepts temperature only with reasoning effort "none".
+      reasoning_effort: 'none',
       temperature: 0.7,
-      max_tokens: 1000
+      max_completion_tokens: 1000
     })
   });
 
